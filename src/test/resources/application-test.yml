@@ -1,0 +1,61 @@
+spring:
+  config:
+    import: optional:file:.env[.properties]
+
+  datasource:
+    url: jdbc:postgresql://${TEST_NEON_HOST}/${TEST_NEON_DB}?sslmode=require
+    username: ${TEST_NEON_USER}
+    password: ${TEST_NEON_PASSWORD}
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 1
+      connection-timeout: 10000
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: 0
+
+  ai:
+    openai:
+      base-url: https://api.groq.com/openai
+      api-key: test-key
+      chat:
+        options:
+          model: llama-3.3-70b-versatile
+          temperature: 0.1
+
+  data:
+    redis:
+      url: ${UPSTASH_REDIS_URL:redis://localhost:6379}
+      connect-timeout: 3s
+      timeout: 3s
+
+logging:
+  level:
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    org.hibernate.orm.lock: TRACE
+    org.springframework.transaction: TRACE
+
+clearsettle:
+  jwt:
+    secret: ${TEST_JWT_SECRET:clearsettle-test-secret-key-12345678901234567890}
+    expiration-ms: 86400000
+
+  wallet:
+    initial-balance: 50000.0000
+
+  compliance:
+    flag-threshold: 25000.0000
+    ai:
+      enabled: false
+
+  redis:
+    key-prefix: "clearsettle:test:payment:"
