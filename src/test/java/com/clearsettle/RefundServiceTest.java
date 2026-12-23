@@ -351,7 +351,58 @@ void sameIdempotencyKeyWithDifferentReasonReturnsConflict() {
             "1000.0000"
     );
 }
+@Test
+void paymentIdempotencyKeyCannotBeReusedForRefund() {
 
+    // The original receiver makes another normal payment,
+    // using the same key intended for the refund.
+    PaymentRequest paymentRequest = new PaymentRequest(
+            testData.senderWalletId(),
+            new BigDecimal("10.0000"),
+            "Cross-type idempotency test"
+    );
+
+    PaymentResponse paymentResponse =
+            paymentService.processPayment(
+                    testData.receiverEmail(),
+                    testData.refundIdempotencyKey(),
+                    paymentRequest
+            );
+
+    assertEquals(
+            TransactionStatus.COMPLETED,
+            paymentResponse.status()
+    );
+
+    // Attempt to reuse that payment key for a refund.
+    PaymentException exception = assertThrows(
+            PaymentException.class,
+            () -> processRefund(
+                    testData.receiverEmail(),
+                    testData.refundIdempotencyKey(),
+                    REFUND_REASON
+            )
+    );
+
+    assertEquals(
+            409,
+            exception.getStatus().value()
+    );
+
+    // No refund should have been created.
+    assertTrue(
+            transactionRepository
+                    .findByOriginalTransaction_Id(
+                            testData.originalTransactionId()
+                    )
+                    .isEmpty()
+    );
+
+    // Original payment: 874.5 / 1125.5
+    // Additional payment: 10
+    assertWalletBalance(testData.senderId(), "884.5000");
+    assertWalletBalance(testData.receiverId(), "1115.5000");
+}
 @Test
 void refundOfNonExistentTransactionReturnsNotFound() {
 

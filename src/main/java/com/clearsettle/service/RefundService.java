@@ -353,12 +353,16 @@ private PaymentResponse replayOrRejectExistingRefund(
         }
 
         if (!existing.getRequestHash().equals(requestHash)
-                || existing.getOriginalTransaction() == null
-                || !existing.getOriginalTransaction().getId()
-                .equals(original.getId())) {
+        || existing.getOriginalTransaction() == null
+        || !existing.getOriginalTransaction().getId()
+                .equals(original.getId())
+        || !existing.getSender().getId()
+                .equals(original.getReceiver().getId())
+        || !existing.getReceiver().getId()
+                .equals(original.getSender().getId())) {
 
-                throw PaymentException.idempotencyConflict();
-                }
+    throw PaymentException.idempotencyConflict();
+}
 
         if (existing.getStatus() != TransactionStatus.COMPLETED) {
                 throw PaymentException.concurrentConflict();
