@@ -46,7 +46,7 @@ logging:
 
 clearsettle:
   jwt:
-    secret: ${TEST_JWT_SECRET:clearsettle-test-secret-key-12345678901234567890}
+    secret: ${TEST_JWT_SECRET:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
     expiration-ms: 86400000
 
   wallet:
