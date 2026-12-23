@@ -58,7 +58,17 @@ public class SecurityConfig {
 
         return registration;
     }
+    @Bean
+    public FilterRegistrationBean<JwtAuthFilter>
+        jwtAuthFilterRegistration(JwtAuthFilter filter) {
 
+        FilterRegistrationBean<JwtAuthFilter> registration =
+                new FilterRegistrationBean<>(filter);
+
+        registration.setEnabled(false);
+
+        return registration;
+    }
     @Bean
     public AuthenticationManager authenticationManager(
             AuthenticationConfiguration configuration)

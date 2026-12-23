@@ -40,13 +40,13 @@ spring:
 logging:
   level:
     org.hibernate.SQL: DEBUG
-    org.hibernate.orm.jdbc.bind: TRACE
-    org.hibernate.orm.lock: TRACE
-    org.springframework.transaction: TRACE
+    org.hibernate.orm.jdbc.bind: WARN
+    org.hibernate.orm.lock: INFO
+    org.springframework.transaction: INFO
 
 clearsettle:
   jwt:
-    secret: ${TEST_JWT_SECRET:MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY=}
+    secret: ${TEST_JWT_SECRET:MDEyMzM0NTY3ODlhYmNkZWYwMTIzNDU2Nzg5YWJjZGVm}
     expiration-ms: 86400000
 
   wallet:
