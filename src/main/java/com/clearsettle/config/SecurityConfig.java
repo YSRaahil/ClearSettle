@@ -102,6 +102,8 @@ public class SecurityConfig {
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
 
                 .requestMatchers(
+                    "/",
+                    "/index.html",
                     "/api/auth/**",
                     "/error",
                     "/actuator/health",

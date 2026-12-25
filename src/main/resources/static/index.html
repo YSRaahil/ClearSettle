@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1120">
+    <title>ClearSettle | API Status</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #0b1120;
+            color: #e5e7eb;
+            font-family: Inter, system-ui, sans-serif;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+        }
+
+        main { width: 100%; max-width: 680px; }
+
+        header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 55px;
+        }
+
+        .logo {
+            background: #1d4ed8;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 800;
+        }
+
+        h1 { font-size: 22px; margin: 0; }
+        .subtitle { color: #94a3b8; font-size: 14px; }
+
+        .panel {
+            background: #111c30;
+            border: 1px solid #26344c;
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .status {
+            display: inline-flex;
+            gap: 8px;
+            align-items: center;
+            background: #123b2c;
+            color: #4ade80;
+            padding: 9px 14px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+        }
+
+        h2 { font-size: 30px; margin: 24px 0 8px; }
+
+        .description {
+            color: #94a3b8;
+            line-height: 1.7;
+        }
+
+        .service {
+            display: flex;
+            justify-content: space-between;
+            padding: 17px 0;
+            border-bottom: 1px solid #26344c;
+            gap: 12px;
+        }
+
+        .service:last-child { border: 0; }
+
+        .operational { color: #4ade80; font-size: 13px; }
+
+        a {
+            display: inline-block;
+            margin-top: 25px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 13px 20px;
+            border-radius: 9px;
+            font-size: 14px;
+        }
+
+        footer {
+            color: #64748b;
+            text-align: center;
+            margin-top: 28px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 480px) {
+            .panel { padding: 22px; }
+            h2 { font-size: 25px; }
+        }
+    </style>
+</head>
+<body>
+<main>
+    <header>
+        <div class="logo">CS</div>
+        <div>
+            <h1>ClearSettle</h1>
+            <div class="subtitle">Idempotent FinTech Clearing Engine</div>
+        </div>
+    </header>
+
+    <section class="panel">
+        <div class="status">
+            <span class="dot"></span>
+            API HEALTH CHECK
+        </div>
+
+        <h2>System Status</h2>
+        <p class="description">
+            ClearSettle's payment infrastructure and API
+            health endpoint.
+        </p>
+
+        <div class="service">
+            <span>Application</span>
+            <span class="operational" id="app-status">Checking...</span>
+        </div>
+
+        <div class="service">
+            <span>Health Endpoint</span>
+            <span class="operational" id="health-status">Checking...</span>
+        </div>
+
+        <a href="/swagger-ui/index.html">Explore API Documentation →</a>
+    </section>
+
+    <footer>
+        ClearSettle · Secure and reliable payment processing
+    </footer>
+</main>
+
+<script>
+    async function checkHealth() {
+        const app = document.getElementById("app-status");
+        const health = document.getElementById("health-status");
+
+        try {
+            const response = await fetch("/actuator/health");
+            if (!response.ok) throw new Error("Unavailable");
+
+            const data = await response.json();
+
+            if (data.status === "UP") {
+                app.textContent = "Operational";
+                health.textContent = "Healthy";
+            } else {
+                throw new Error("Unhealthy");
+            }
+        } catch (error) {
+            app.textContent = "Unavailable";
+            health.textContent = "Unhealthy";
+            app.style.color = "#f87171";
+            health.style.color = "#f87171";
+        }
+    }
+
+    checkHealth();
+    setInterval(checkHealth, 30000);
+</script>
+</body>
+</html>
